@@ -64,7 +64,7 @@
     "typescript-eslint": "8.74.0",
     "typescript-native": "npm:typescript@7.0.2",
     "vite": "8.3.8",
-    "wrangler": "4.161.0",
+    "wrangler": "4.168.0",
     "ws": "8.22.0"
   },
   "type": "module",
