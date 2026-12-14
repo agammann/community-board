@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+Explain which board details become public before creation and how to save a recovery file for the browser identity.
+
 ## 1.0.4
 
 - Update Vite to 8.3.8 and Rolldown to 1.2.19 for the [upstream development-server advisory](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7).

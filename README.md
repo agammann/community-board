@@ -6,7 +6,7 @@
 
 A lightweight group noticeboard built on Nostr, with a mobile friendly website and an optional local MCP server.
 
-Version 1.0.4 is an unpublished source candidate. Version 1.0.3 is the available release. See the [verification record](docs/STABILITY.md#verification) for the candidate checks.
+Version 1.0.5 includes guidance on public relay visibility and identity recovery. See the [changelog](CHANGELOG.md) for release notes.
 
 ## Create a board
 
@@ -25,14 +25,14 @@ Reply drafts stay with their conversation while the page is open. Switching thre
 
 ## Run locally
 
-Install [Node.js 24 or newer](https://nodejs.org/en/download). For a versioned download, open [Releases](https://github.com/agammann/community-board/releases), download `community-board_1.0.3_source.zip`, check its SHA-256 against `SHA256SUMS`, and extract the whole folder. In that folder, run:
+Install [Node.js 24 or newer](https://nodejs.org/en/download). For a versioned download, open [Releases](https://github.com/agammann/community-board/releases), download `community-board_1.0.5_source.zip`, check its SHA-256 against `SHA256SUMS`, and extract the whole folder. In that folder, run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-On Windows, `Get-FileHash ./community-board_1.0.3_source.zip -Algorithm SHA256` prints the checksum before extraction. On Linux use `sha256sum`; on macOS use `shasum -a 256`.
+On Windows, `Get-FileHash ./community-board_1.0.5_source.zip -Algorithm SHA256` prints the checksum before extraction. On Linux use `sha256sum`; on macOS use `shasum -a 256`.
 
 Developers can instead install [Git](https://git-scm.com/downloads) and clone the project:
 
