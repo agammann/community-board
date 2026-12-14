@@ -515,7 +515,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
             </div>
             <h2>Create your board</h2>
             <p className="subtle">
-              Give your board a name and protect its signing identity with a passphrase.
+              <strong>Anyone can read this board.</strong> Creating it sends its name and description to public Nostr relays, even on localhost. Posts and replies are public too. Leave out private details.
             </p>
             <form onSubmit={create}>
               <label htmlFor="board-name">Board name</label>
@@ -560,7 +560,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
                 required
                 autoComplete="new-password"
               />
-              <p className="subtle">Enter this passphrase when you return. Save a recovery file after creating your board in case you forget it.</p>
+              <p className="subtle">Use at least 12 characters. Your passphrase unlocks your identity in this browser. After unlocking, choose Manage this device → Save recovery file. Keep the file private. You’ll need it to restore your identity if you forget the passphrase, switch devices or clear browser data.</p>
               <div className="starter-label">NEED A STARTING POINT?</div>
               <div className="suggestions">
                 {["Our neighborhood", "The weekend crew", "Study group"].map(

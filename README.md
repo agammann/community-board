@@ -10,9 +10,14 @@ Version 1.0.4 is an unpublished source candidate. Version 1.0.3 is the available
 
 ## Create a board
 
+**Before you create one**, choose a public name and description. Creating a board sends both to public Nostr relays, even on localhost. Anyone can read the board details, posts and replies, even without your link.
+
+Your passphrase unlocks this browser’s saved key. If you forget it, clear browser data or change devices, you need the private recovery file to [restore your identity on the same board](#keep-access-to-your-device-identity). The file does not back up posts.
+
 1. Open the app, enter a board name, and choose a device passphrase. Add a description if useful.
-2. Select **Create board**, unlock the new board with that passphrase, then **Share board** to copy the link.
-3. Send the link to your group. Everyone can post and reply.
+2. Select **Create board** and unlock it with that passphrase.
+3. Open **Manage this device → Save recovery file**. Store the file privately outside the project. It contains your signing key.
+4. Use **Share board** to copy the link. Share only the link. Board links and posts are public.
 
 Use General, Question, Offer, or Event to organize posts. Nicknames are optional. New posts arrive live, and the connection panel shows which relays are reachable.
 
@@ -41,6 +46,15 @@ npm run dev
 Open the local URL printed by the server. Keep the terminal running while using the app; press Ctrl+C to stop it. The website needs internet access to reach Nostr relays. It does not require environment variables or a separate database.
 
 On minimal Linux installations, install the system CA certificate bundle before starting the local worker (for example, Debian's `ca-certificates` package).
+
+If Wrangler reports a permission error under `~/.config` on Linux, give it a private, writable config directory outside the checkout. Run these commands in the project folder after `npm ci`:
+
+```sh
+export XDG_CONFIG_HOME="$(mktemp -d)"
+npm run dev
+```
+
+This sets `XDG_CONFIG_HOME` for the current shell. To check startup privately, open the local home page and stop before **Create board**. Creating a board contacts public relays even on localhost. Wrangler prefers an existing `~/.wrangler` directory, so check its permissions if the error names that path. Keep recovery files separate from temporary config.
 
 To check the project and preview a production build:
 
