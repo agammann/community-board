@@ -10,6 +10,8 @@ Version 1.0.5 includes guidance on public relay visibility and identity recovery
 
 ## Create a board
 
+On the home page, expand **1 reply** in the read-only example **The weekend crew**. You don’t need to create a board, and nothing is sent to relays.
+
 **Before you create one**, choose a public name and description. Creating a board sends both to public Nostr relays, even on localhost. Anyone can read the board details, posts and replies, even without your link.
 
 Your passphrase unlocks this browser’s saved key. If you forget it, clear browser data or change devices, you need the private recovery file to [restore your identity on the same board](#keep-access-to-your-device-identity). The file does not back up posts.
