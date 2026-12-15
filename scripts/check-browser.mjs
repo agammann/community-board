@@ -186,9 +186,15 @@ try {
   await page.waitForLoadState("networkidle");
   assert.equal(await page.title(), "Community Board");
   const sample = page.getByRole("region", { name: "The weekend crew" });
+  const preview = page.getByRole("link", { name: "View read-only sample" });
+  await preview.press("Enter");
+  assert.equal(new URL(page.url()).hash, "#sample-board");
+  assert.ok(await sample.evaluate((node) => node.matches(":focus")));
+  await page.keyboard.press("Tab");
+  assert.equal(await sample.locator("summary:focus").innerText(), "1 reply");
   await sample.getByText(/Read-only sample/).waitFor();
   await sample.getByText(/Save recovery file/).waitFor();
-  await sample.getByText("1 reply").click();
+  await page.keyboard.press("Enter");
   await sample.getByText(/I’ll bring two/).waitFor();
   assert.equal(await sample.locator("button, input, textarea, a").count(), 0);
   assert.equal(await page.locator("#board-name").inputValue(), "");

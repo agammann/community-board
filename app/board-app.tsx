@@ -481,6 +481,9 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
       {!boardId ? (
         <main className="create-layout">
           <section className="create-intro">
+            <a className="button small mb-4" href="#sample-board">
+              View read-only sample <ChevronDown size={16} />
+            </a>
             <span className="eyebrow">
               <span className="tiny-square" /> A LITTLE SPACE FOR YOUR PEOPLE
             </span>
@@ -494,7 +497,12 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
               <br />
               Share one link. Anyone can participate.
             </p>
-            <section className="sample-board" aria-labelledby="sample-title">
+            <section
+              id="sample-board"
+              className="sample-board scroll-mt-3"
+              aria-labelledby="sample-title"
+              tabIndex={-1}
+            >
               <p className="sample-label">Read-only sample · Nothing is published</p>
               <h2 id="sample-title">The weekend crew</h2>
               <article>
