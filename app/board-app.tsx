@@ -10,7 +10,6 @@ import {
   Check,
   LoaderCircle,
   RefreshCw,
-  Users,
   Globe2,
   KeyRound,
   ChevronDown,
@@ -495,18 +494,25 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
               <br />
               Share one link. Anyone can participate.
             </p>
-            <div className="intro-bottom">
-              <div className="overlap-icons">
-                <Users size={23} />
-                <MessageCircle size={23} />
-                <Globe2 size={23} />
-              </div>
+            <section className="sample-board" aria-labelledby="sample-title">
+              <p className="sample-label">Read-only sample · Nothing is published</p>
+              <h2 id="sample-title">The weekend crew</h2>
+              <article>
+                <span className="category category-question">Question</span> Mira
+                <h3>Who can bring a picnic blanket?</h3>
+                <p>Let’s meet by the pond at noon on Saturday.</p>
+                <details>
+                  <summary>1 reply</summary>
+                  <p><strong>Jules</strong> I’ll bring two!</p>
+                </details>
+              </article>
+              <h3>Export &amp; recovery</h3>
               <p>
-                Your group. Your conversations.
-                <br />
-                <strong>Bring everyone together.</strong>
+                On your own board, choose <strong>Manage this device → Save recovery file</strong>.
+                Keep it private. It contains your signing key and restores your
+                identity on that board. It doesn’t back up posts.
               </p>
-            </div>
+            </section>
           </section>
           <section className="create-panel">
             <div className="panel-heading">

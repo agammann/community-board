@@ -257,43 +257,49 @@ svg {
   line-height: 1.75;
   color: #697287;
 }
-.intro-bottom {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 49px;
+.sample-board {
+  max-width: 460px;
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: #505c74;
+  font-size: 14px;
 }
-.intro-bottom p {
+.sample-label {
+  color: var(--primary);
   font-size: 13px;
-  line-height: 1.7;
-  color: #697287;
+  font-weight: 600;
 }
-.intro-bottom strong {
-  font-weight: 500;
-  color: #273149;
+.sample-board h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
 }
-.overlap-icons {
-  display: flex;
-  padding-left: 0;
+.sample-board :is(h2, h3, strong) {
+  color: var(--foreground);
+  font-weight: 600;
 }
-.overlap-icons svg {
-  width: 43px;
-  height: 43px;
-  padding: 10px;
-  border-radius: 50%;
-  border: 3px solid #f8f9fc;
-  background: #dde4ff;
-  margin-left: -8px;
-  color: #294dff;
+.sample-board article {
+  margin: 12px 0 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--background);
 }
-.overlap-icons svg:first-child {
-  margin-left: 0;
-  background: #e0e84d;
-  color: #334018;
+.sample-board article h3 {
+  margin-top: 8px;
+  font-size: 16px;
 }
-.overlap-icons svg:last-child {
-  background: #19283e;
-  color: #fff;
+.sample-board summary {
+  padding-top: 8px;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+.sample-board details p {
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+  margin-top: 6px;
 }
 .create-panel {
   background: #fff;
@@ -1029,8 +1035,10 @@ svg {
   .intro-copy {
     font-size: 15px;
   }
-  .intro-bottom {
-    display: none;
+  .sample-board {
+    max-width: none;
+    padding: 16px;
+    margin-top: 20px;
   }
   .create-panel {
     margin-top: 34px;

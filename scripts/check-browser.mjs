@@ -185,6 +185,16 @@ try {
   await page.goto(base);
   await page.waitForLoadState("networkidle");
   assert.equal(await page.title(), "Community Board");
+  const sample = page.getByRole("region", { name: "The weekend crew" });
+  await sample.getByText(/Read-only sample/).waitFor();
+  await sample.getByText(/Save recovery file/).waitFor();
+  await sample.getByText("1 reply").click();
+  await sample.getByText(/I’ll bring two/).waitFor();
+  assert.equal(await sample.locator("button, input, textarea, a").count(), 0);
+  assert.equal(await page.locator("#board-name").inputValue(), "");
+  assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+  assert.equal(relay.metrics.connections, 0);
+  report.checks.readOnlySample = true;
   await page
     .getByLabel("Board name", { exact: true })
     .fill("Private October QA");
