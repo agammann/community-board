@@ -514,11 +514,15 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
                   <p><strong>Jules</strong> I’ll bring two!</p>
                 </details>
               </article>
-              <h3>Export &amp; recovery</h3>
+              <h3>Recover your board identity</h3>
               <p>
                 On your own board, choose <strong>Manage this device → Save recovery file</strong>.
-                Keep it private. It contains your signing key and restores your
-                identity on that board. It doesn’t back up posts.
+                Keep the file private. It contains your signing key and restores
+                only your identity on that board. It doesn’t back up posts or replies.
+              </p>
+              <p>
+                Anyone can read a real board’s name, description, posts and replies
+                on public Nostr relays, even without the board link.
               </p>
             </section>
           </section>

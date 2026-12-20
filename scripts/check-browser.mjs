@@ -194,6 +194,9 @@ try {
   assert.equal(await sample.locator("summary:focus").innerText(), "1 reply");
   await sample.getByText(/Read-only sample/).waitFor();
   await sample.getByText(/Save recovery file/).waitFor();
+  await sample.getByRole("heading", { name: "Recover your board identity" }).waitFor();
+  assert.match(await sample.innerText(), /only your identity on that board.*doesn’t back up posts or replies/);
+  assert.match(await sample.innerText(), /Anyone can read.*posts and replies on public Nostr relays.*without the board link/);
   await page.keyboard.press("Enter");
   await sample.getByText(/I’ll bring two/).waitFor();
   assert.equal(await sample.locator("button, input, textarea, a").count(), 0);
