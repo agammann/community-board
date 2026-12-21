@@ -107,6 +107,9 @@ export function parseBoard(e: Event): Board {
     event: e,
   };
 }
+function postCategory(value?: string): Category {
+  return CATEGORIES.find((category) => category === value) ?? "General";
+}
 export function makePost(
   board: Board,
   body: string,
@@ -125,12 +128,7 @@ export function makePost(
     ["e", board.id, RELAYS[0], "root", board.pubkey],
     ["p", board.pubkey],
     ["t", "community-board"],
-    [
-      "category",
-      CATEGORIES.includes(opts.category as Category)
-        ? opts.category!
-        : "General",
-    ],
+    ["category", postCategory(opts.category)],
   ];
   if (title) tags.push(["subject", title]);
   if (nick) tags.push(["nickname", nick]);
@@ -157,9 +155,7 @@ export function parsePost(e: Event, board: Board): Post | null {
     pubkey: e.pubkey,
     body: e.content,
     title: tag(e, "subject").slice(0, 120),
-    category: CATEGORIES.includes(tag(e, "category") as Category)
-      ? tag(e, "category")
-      : "General",
+    category: postCategory(tag(e, "category")),
     nickname: tag(e, "nickname").slice(0, 32) || "Guest",
     created_at: e.created_at,
     parent: e.tags.find((t) => t[0] === "e" && t[3] === "reply")?.[1] || null,
@@ -169,8 +165,7 @@ export function parsePost(e: Event, board: Board): Post | null {
 export function visiblePosts(events: Event[], board: Board) {
   return mergeEvents([], events)
     .map((e) => parsePost(e, board))
-    .filter((p): p is Post => !!p)
-    .sort((a, b) => b.created_at - a.created_at || b.id.localeCompare(a.id));
+    .filter((p): p is Post => !!p);
 }
 export function mergeEvents(existing: Event[], incoming: Event[]) {
   return Array.from(

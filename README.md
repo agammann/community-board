@@ -18,7 +18,7 @@ Version 1.0.5 includes guidance on public relay visibility and identity recovery
 
 Your passphrase unlocks this browser’s saved key. If you forget it, clear browser data or change devices, you need the private recovery file to [restore your identity on the same board](#keep-access-to-your-device-identity). The file does not back up posts.
 
-1. Open the app, enter a board name, and choose a device passphrase. Add a description if useful.
+1. Name your board and add an optional description. Enter and confirm a device passphrase of at least 12 characters.
 2. Select **Create board** and unlock it with that passphrase.
 3. Open **Manage this device → Save recovery file**. Store the file privately outside the project. It contains your signing key.
 4. Use **Share board** to copy the link. Share only the link. Board links and posts are public.
@@ -87,7 +87,9 @@ Follow the [MCP setup guide](docs/MCP.md) for a copyable configuration, connecti
 
 ## Keep access to your device identity
 
-Each board has its own signing key on your device. Choose a passphrase when you create or first visit a board, then enter it again when you return. The browser saves only an encrypted key, salt, and nonce; it does not save your passphrase. Existing browser keys are encrypted when you next visit and choose a passphrase. Until then, older keys remain in their previous browser storage. On a board, open **Manage this device** and select **Save recovery file** before changing browsers or clearing browser data. To restore it, open the same board and select the saved file under **Restore from a recovery file**. If you forgot the passphrase on this device, use **Forgot passphrase? Use a recovery file** at the unlock prompt to replace the locked identity explicitly.
+Each board has its own signing key on your device. Choose a passphrase when you create or first visit a board, then enter it again when you return. The browser stores your encrypted key, salt, nonce and encryption settings. It also remembers the names and IDs of up to 12 recent boards. The app does not save your passphrase.
+
+Existing browser keys are encrypted when you next visit and choose a passphrase. Until then, older keys remain in their previous browser storage. On a board, open **Manage this device** and select **Save recovery file** before changing browsers or clearing browser data. To restore it, open the same board and select the saved file under **Restore from a recovery file**. If you forgot the passphrase on this device, use **Forgot passphrase? Use a recovery file** at the unlock prompt to replace the locked identity explicitly.
 
 Keep the passphrase and recovery file private. Recovery files contain the raw signing key; anyone who obtains one can sign as that identity. Losing both the passphrase and recovery file makes the identity unrecoverable. Encryption protects the saved key against disclosure of browser storage alone; code running in the unlocked page or a compromised device can still misuse the identity.
 

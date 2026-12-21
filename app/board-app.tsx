@@ -153,6 +153,13 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
     }
   }
   useEffect(() => {
+    // The browser can resolve the initial fragment before React renders the sample.
+    if (location.hash !== "#sample-board" || window.scrollY !== 0) return;
+    const sample = document.getElementById("sample-board");
+    if (sample && sample.getBoundingClientRect().bottom > window.innerHeight)
+      sample.scrollIntoView();
+  }, []);
+  useEffect(() => {
     key.current = null;
     identitySession.current = null;
     fragmentKey.current = null;

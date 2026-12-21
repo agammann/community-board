@@ -11,8 +11,8 @@ A board root has kind `1`, description text in `content`, and these tags:
   ["t", "community-board"],
   ["board", "v1"],
   ["subject", "Board name"],
-  ["relay", "wss://nos.lol"],
   ["relay", "wss://relay.primal.net"],
+  ["relay", "wss://nos.lol"],
   ["relay", "wss://relay.ditto.pub"]
 ]
 ```
