@@ -204,6 +204,25 @@ try {
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
   assert.equal(relay.metrics.connections, 0);
   report.checks.readOnlySample = true;
+
+  const saved = { id: "a".repeat(64), name: "Saved board" };
+  const storedRecent = JSON.stringify([
+    null,
+    { id: saved.id, name: {} },
+    saved,
+    { id: "bad", name: "Invalid" },
+  ]);
+  await page.evaluate((raw) => localStorage.setItem("cb_recent", raw), storedRecent);
+  await page.reload();
+  await page.getByLabel("Board name", { exact: true }).waitFor();
+  const recent = page.locator(".recent a");
+  await recent.waitFor();
+  assert.equal(await recent.innerText(), saved.name);
+  assert.equal(await recent.getAttribute("href"), `/b/${saved.id}`);
+  assert.equal(await page.evaluate(() => localStorage.getItem("cb_recent")), storedRecent);
+  await page.evaluate(() => localStorage.removeItem("cb_recent"));
+  report.checks.recentBoards = true;
+
   await page
     .getByLabel("Board name", { exact: true })
     .fill("Private October QA");

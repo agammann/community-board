@@ -47,11 +47,26 @@ import { identityStatus, openIdentity, recoverLockedIdentity, replaceIdentity } 
 import type { IdentitySession } from "../lib/browser-identity";
 
 type Recent = { id: string; name: string };
+function parseRecent(raw: string | null): Recent[] {
+  try {
+    const entries: unknown = JSON.parse(raw || "[]");
+    if (!Array.isArray(entries)) return [];
+    return entries
+      .filter(
+        (entry) =>
+          typeof entry?.id === "string" &&
+          /^[a-f0-9]{64}$/.test(entry.id) &&
+          typeof entry.name === "string" &&
+          entry.name.trim().length > 0,
+      )
+      .slice(0, 12);
+  } catch {
+    return [];
+  }
+}
 function remember(b: Board) {
   try {
-    const old = JSON.parse(
-      localStorage.getItem("cb_recent") || "[]",
-    ) as Recent[];
+    const old = parseRecent(localStorage.getItem("cb_recent"));
     localStorage.setItem(
       "cb_recent",
       JSON.stringify(
@@ -168,7 +183,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
     try {
       // Restore browser-only history after hydration.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setRecent(JSON.parse(localStorage.getItem("cb_recent") || "[]"));
+      setRecent(parseRecent(localStorage.getItem("cb_recent")));
     } catch {}
     if (boardId) {
       (async () => {

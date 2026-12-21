@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+Open the read-only sample board directly with `#sample-board` and expand its reply without contacting relays. Use the same category fallback when creating and reading posts. Clarify what the browser stores and show the configured relay order in the protocol guide.
+
 ## 1.0.5
 
 Explain which board details become public before creation and how to save a recovery file for the browser identity.
