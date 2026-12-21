@@ -1,6 +1,6 @@
 # Community Board
 
-**Create a space for your group in seconds. Share one link. Anyone can participate.**
+“Who can bring a picnic blanket?” Mira asks. [Open **The weekend crew**](https://community-board.alx21.chatgpt.site/#sample-board) and expand **1 reply** to see Jules’s answer. The fictional example is read-only. Nothing is sent to relays.
 
 [Open the app](https://community-board.alx21.chatgpt.site) · [MCP setup](docs/MCP.md) · [Development](docs/DEVELOPMENT.md) · [Event format](docs/PROTOCOL.md) · [v1 scope and recovery](docs/STABILITY.md)
 
@@ -9,8 +9,6 @@ A lightweight group noticeboard built on Nostr, with a mobile friendly website a
 Version 1.0.5 includes guidance on public relay visibility and identity recovery. See the [changelog](CHANGELOG.md) for release notes.
 
 ## Create a board
-
-On the home page, expand **1 reply** in the read-only example **The weekend crew**. You don’t need to create a board, and nothing is sent to relays.
 
 **Before you create one**, choose a public name and description. Creating a board sends both to public Nostr relays, even on localhost. Anyone can read the board details, posts and replies, even without your link.
 
