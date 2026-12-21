@@ -94,9 +94,16 @@ async function createPost(
     .getByRole("dialog")
     .getByRole("button", { name: category, exact: true })
     .click();
-  await target
-    .getByRole("button", { name: "Post to board", exact: true })
-    .click();
+  relay.holdAcknowledgments(true);
+  try {
+    await target.getByRole("button", { name: "Post to board", exact: true }).click();
+    await target.getByRole("button", { name: /Posting/ }).waitFor();
+    for (const field of ["#post-title", "#post-body", "#post-nickname"])
+      assert(await target.locator(field).isDisabled(), field + " is editable while posting");
+    assert(await target.getByRole("dialog").getByRole("button", { name: category, exact: true }).isDisabled());
+  } finally {
+    relay.holdAcknowledgments(false);
+  }
   await target.getByRole("dialog").waitFor({ state: "hidden" });
   await target.getByRole("heading", { name: title, exact: true }).waitFor();
 }

@@ -912,6 +912,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
                 <button
                   type="button"
                   key={c}
+                  disabled={busy}
                   className={postCategory === c ? "active" : ""}
                   aria-pressed={postCategory === c}
                   onClick={() => setPostCategory(c)}
@@ -925,6 +926,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
             </label>
             <input
               id="post-title"
+              disabled={busy}
               maxLength={120}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -933,6 +935,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
             <label htmlFor="post-body">Your post</label>
             <textarea
               id="post-body"
+              disabled={busy}
               maxLength={4000}
               value={body}
               onChange={(e) => setBody(e.target.value)}
@@ -945,6 +948,7 @@ export default function BoardApp({ boardId }: { boardId?: string }) {
             </label>
             <input
               id="post-nickname"
+              disabled={busy}
               maxLength={32}
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
