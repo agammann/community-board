@@ -2,6 +2,10 @@
 
 “Who can bring a picnic blanket?” Mira asks. [Open **The weekend crew**](https://community-board.alx21.chatgpt.site/#sample-board) and expand **1 reply** to see Jules’s answer. The fictional example is read-only. Nothing is sent to relays.
 
+**[Try a private practice reply](https://project-demos.alx21.chatgpt.site/community-board/)** · [Demo source](https://github.com/agammann/community-board/blob/main/docs/try-it.html)
+
+Replies in this example stay in the current tab. Nothing is published to a relay.
+
 [Open the app](https://community-board.alx21.chatgpt.site) · [MCP setup](docs/MCP.md) · [Development](docs/DEVELOPMENT.md) · [Event format](docs/PROTOCOL.md) · [v1 scope and recovery](docs/STABILITY.md)
 
 A lightweight group noticeboard built on Nostr, with a mobile friendly website and an optional local MCP server.

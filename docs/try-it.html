@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>The weekend crew · Community Board</title>
+<style>
+* {box-sizing:border-box}
+:root {--blue:#294dff; --ink:#182238; --muted:#505e74; --line:#dce2ee}
+body {margin:0; font:16px/1.5 Arial,Helvetica,sans-serif; color:var(--ink); background:#f5f7fc}
+header,main,footer {max-width:1040px; margin:auto; padding:0 28px}
+header,.row,.brand,.person,nav,.actions,summary,footer {display:flex; align-items:center; gap:12px}
+header,footer,.row,.actions {justify-content:space-between}
+header {height:84px}
+.brand {font-size:21px; letter-spacing:-.8px}
+.mark {display:grid; grid-template-columns:repeat(2,9px); gap:3px; padding:7px; background:var(--blue); border-radius:8px; transform:rotate(-5deg)}
+.mark i {height:9px; background:white; border-radius:1px}
+.mark i:last-child {background:#cddd43}
+nav {gap:22px}
+button,a,label,summary,.label,.tag {font-size:15px; font-weight:bold}
+a {color:inherit; text-underline-offset:4px}
+button,summary {cursor:pointer; color:var(--blue); min-height:44px}
+button {border:1px solid #bdc8db; padding:9px 16px; background:white; border-radius:10px; font-family:inherit}
+button:disabled {background:#e4e8f3; color:#53617a; cursor:default; border-color:transparent}
+button:enabled:hover {border-color:var(--blue); background:#eef1ff}
+:focus-visible {outline:3px solid #2744e6; outline-offset:3px}
+main {margin-top:26px}
+.board {border:1px solid var(--line); border-radius:24px; background:white; box-shadow:0 12px 34px #1f38630a}
+.cover {position:relative; isolation:isolate; background:#ddecff; border-radius:23px 23px 0 0; overflow:hidden; padding:46px 4%}
+.cover svg {position:absolute; z-index:-1; bottom:0; right:0; width:58%}
+.tag {letter-spacing:1.5px; font-size:14px; color:#2449c1; text-transform:uppercase}
+h1 {font-size:clamp(34px,4.2vw,54px); line-height:1.06; margin:9px 0; letter-spacing:-.055em}
+.columns {display:grid; grid-template-columns:1.13fr 1fr}
+section {padding:36px clamp(24px,3vw,42px); min-width:0}
+section+section {border-left:1px solid var(--line)}
+.person {gap:10px}
+.avatar {border-radius:50%; display:grid; place-items:center; width:40px; height:40px; background:#ffe6c6; color:#813d11; font-weight:bold}
+.label {font-size:14px; background:#eef0ff; color:#5145bd; border-radius:7px; padding:3px 9px}
+h2 {font-size:clamp(27px,3vw,35px); line-height:1.13; letter-spacing:-.04em; margin:20px 0 9px; text-wrap:balance}
+p {margin:0}
+details {margin-top:20px; border-top:1px solid var(--line); padding-top:8px}
+summary {list-style:none; width:fit-content; gap:8px; padding-right:5px}
+summary::-webkit-details-marker {display:none}
+summary:hover {text-decoration:underline}
+summary::after {content:"+"; font-size:21px; font-weight:400}
+details[open] summary::after {content:"−"}
+.reply {padding:7px 0 13px 28px; margin-left:18px; position:relative}
+.reply::before {content:""; position:absolute; top:0; left:0; width:18px; height:24px; border:solid var(--line); border-width:0 0 2px 2px; border-radius:0 0 0 12px}
+.reply .avatar {background:#def3c4; color:#355720; height:32px; width:32px}
+.reply p {padding-left:42px}
+.local .avatar {background:#e2e9ff; color:#294dbe}
+.local small {font-size:14px; color:var(--muted)}
+.reply p,#body {white-space:pre-wrap; overflow-wrap:anywhere}
+.row {font-variant-numeric:tabular-nums}
+label {font-size:19px; letter-spacing:-.4px}
+#count,footer {color:var(--muted); font-size:14px}
+textarea {width:100%; font:inherit; color:inherit; margin:10px 0; display:block; border:1px solid #a6b4cc; border-radius:12px; padding:12px 14px; resize:vertical; min-height:78px}
+.preview {background:#f2f5ff; border-radius:12px; padding:13px 16px}
+.preview strong {color:#344fbc; font-size:14px}
+#body {margin-top:3px; max-height:170px; overflow:auto}
+.actions {margin:16px 0}
+#add:enabled {background:var(--blue); color:white; border-color:transparent}
+#add:enabled:hover {background:#1b39c9}
+#feedback {margin-top:8px; color:#2449c1; font-weight:bold}
+footer {padding-top:23px; padding-bottom:30px; flex-wrap:wrap}
+footer p {max-width:680px}
+footer a {font-size:14px}
+@media(max-width:800px) {
+  header,main,footer {padding-inline:16px; max-width:590px}
+  header {height:70px}
+  main {margin-top:5px}
+  .brand {gap:8px; font-size:18px}
+  nav {gap:12px}
+  .mark {grid-template-columns:repeat(2,7px); padding:5px}
+  .mark i {height:7px}
+  button {padding:8px 12px}
+  .cover {padding:18px 20px 64px}
+  .cover svg {width:min(76%,267px)}
+  .cover h1 {font-size:32px; max-width:68%; margin:4px 0 0}
+  .columns {display:block}
+  section {padding:20px 20px 7px}
+  section+section {border:0; border-top:1px solid var(--line); padding:17px 20px 20px}
+  h2 {margin:12px 0 6px}
+  details {margin-top:12px; padding:0}
+  textarea {margin:7px 0; height:78px}
+  .actions {margin:11px 0}
+  .preview {padding:9px 13px}
+  footer {padding-top:16px}
+}
+@media(max-width:370px) {
+  .brand {font-size:16px; line-height:1.08; max-width:130px}
+  .actions {gap:6px}
+  button {padding:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Community</b> Board</span></div>
+  <nav><a href="https://github.com/agammann/community-board">GitHub</a><button id="reset">Reset</button></nav>
+</header>
+<main>
+  <div class="board">
+    <div class="cover">
+      <div class="tag">Fictional thread</div>
+      <h1>The weekend crew</h1>
+      <svg viewBox="0 0 540 176" aria-hidden="true">
+        <defs>
+          <pattern id="cloth" width="26" height="26" patternUnits="userSpaceOnUse">
+            <rect width="26" height="26" fill="#fff9f0"/>
+            <path d="M0 0H13V26H0Z M0 0H26V13H0Z" fill="#ff7661" fill-rule="evenodd"/>
+            <rect width="13" height="13" fill="#d04236"/>
+          </pattern>
+          <g id="tree">
+            <path d="M0 0C-53 0-19-89 0-89S53 0 0 0" fill="#347960"/>
+            <path d="M0 20V-56M0-24L-13-38M0-40L8-48" stroke="#143f43" stroke-width="4"/>
+          </g>
+        </defs>
+        <circle cx="357" cy="54" r="35" fill="#ffcf52"/>
+        <path d="M113 88Q116 73 129 75Q150 41 168 78Q186 74 189 88M410 50Q417 33 429 40Q446 12 460 42Q472 38 479 50" fill="white"/>
+        <path d="M252 51q10-3 15 6q1-10 12-11M293 32q8-3 12 4q1-7 9-8" fill="none" stroke="#28486b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M48 164Q189 66 350 111Q462 63 540 92V176H48" fill="#94c77e"/>
+        <use href="#tree" transform="translate(201 108) scale(.53)"/>
+        <use href="#tree" transform="translate(236 108) scale(.72)"/>
+        <path d="M92 176Q171 91 540 114V176" fill="#70b5f2"/>
+        <path d="M244 126h50m26-5h18m-142 19h38m78-3h60" stroke="#ddecff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 176Q80 119 249 152Q430 105 540 116V176" fill="#c2dd64"/>
+        <use href="#tree" transform="translate(508 113) scale(1.18)"/>
+        <use href="#tree" transform="translate(450 116) scale(.8)"/>
+        <path d="M0 0H135V55H0Z" fill="url(#cloth)" transform="matrix(1 .07 -.72 .39 275 144)"/>
+        <path d="M295 137q0-36 32 0" fill="none" stroke="#85431d" stroke-width="5"/>
+        <path d="M286 135h50l-5 21h-40" fill="#bf6926"/>
+        <path d="M285 137h52m-46 10h41" stroke="#ffb85b" stroke-width="5"/>
+        <path d="M118 160l-4-8m10 6 4-11m324 11 5-12m-13 10-4-7m-262 21-5-8" stroke="#56983d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="columns">
+      <section aria-label="Conversation">
+        <div class="person"><span class="avatar" aria-hidden="true">M</span><b>Mira</b><span class="label">Question</span></div>
+        <h2>Who can bring a picnic blanket?</h2>
+        <p>Let’s meet by the pond at noon on Saturday.</p>
+        <details id="thread">
+          <summary><span id="total">1 reply</span></summary>
+          <div class="reply">
+            <div class="person"><span class="avatar" aria-hidden="true">J</span><b>Jules</b></div>
+            <p>I’ll bring two!</p>
+          </div>
+          <div id="replies" aria-live="polite"></div>
+        </details>
+      </section>
+      <section aria-label="Local composer">
+        <div class="row">
+          <label for="draft">Your reply</label><span id="count"></span>
+        </div>
+        <textarea id="draft" rows="3" maxlength="4000" autocomplete="off" aria-describedby="privacy">I’ll bring lemonade!</textarea>
+        <div class="preview">
+          <strong>Live preview · You</strong>
+          <p id="body" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button id="undo" disabled>Undo last</button>
+          <button id="add">Add locally</button>
+        </div>
+        <p id="privacy">Only in this tab. Nothing goes to relays. Reloading clears your changes.</p>
+        <p id="feedback" role="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>The original sample is read-only. This demo adds local replies and undo. On a real board, anyone can read posts and replies on public relays, even without the link.</p>
+  <a href="https://github.com/agammann/community-board/blob/2c9d347c6b87e1c431ad6a2962f7adf702286494/app/board-app.tsx#L501-L517">Picnic sample</a>
+</footer>
+<template id="item">
+  <div class="reply local">
+    <div class="person"><span class="avatar" aria-hidden="true">Y</span><b>You</b><small>Local only</small></div>
+    <p></p>
+  </div>
+</template>
+<script>
+const byId = id => document.getElementById(id);
+const draft = byId('draft');
+const replies = byId('replies');
+const thread = byId('thread');
+const historyItems = [];
+let drafts = {};
+
+// From lib/reply-drafts.ts, with the types removed.
+function updateReplyDraft(drafts, postId, body) {
+  const next = { ...drafts };
+  if (body) next[postId] = body;
+  else delete next[postId];
+  return next;
+}
+function clearSentReplyDraft(drafts, postId, sentBody) {
+  return drafts[postId] === sentBody
+    ? updateReplyDraft(drafts, postId, "")
+    : drafts;
+}
+function refresh(message = '') {
+  const raw = drafts.picnic || '';
+  const size = historyItems.length;
+  byId('total').textContent = size ? (size + 1) + ' replies' : '1 reply';
+  byId('count').textContent = raw.length + ' / 4000';
+  byId('body').textContent = raw.trim() || 'Enter a reply to see it here.';
+  byId('body').scrollTop = byId('body').scrollHeight;
+  byId('add').disabled = !raw.trim() || raw.length > 4000;
+  byId('undo').disabled = !size;
+  byId('feedback').textContent = message;
+}
+draft.oninput = () => {
+  drafts = updateReplyDraft(drafts, 'picnic', draft.value);
+  refresh();
+};
+byId('add').onclick = () => {
+  const raw = drafts.picnic;
+  const item = byId('item').content.firstElementChild.cloneNode(true);
+  item.querySelector('p').textContent = raw.trim();
+  historyItems.push(raw);
+  replies.append(item);
+  thread.open = true;
+  drafts = clearSentReplyDraft(drafts, 'picnic', raw);
+  draft.value = drafts.picnic || '';
+  refresh('Added to this local thread.');
+  byId('undo').focus({preventScroll:true});
+  item.scrollIntoView({block:'nearest'});
+};
+byId('undo').onclick = () => {
+  const previous = historyItems.pop();
+  replies.lastElementChild.remove();
+  if (!draft.value) {
+    draft.value = previous;
+    drafts = updateReplyDraft(drafts, 'picnic', previous);
+  }
+  refresh('Last local reply removed.');
+  draft.focus();
+};
+function reset() {
+  thread.open = false;
+  replies.replaceChildren();
+  historyItems.length = 0;
+  draft.value = draft.defaultValue;
+  draft.oninput();
+}
+byId('reset').onclick = reset;
+reset();
+</script>
+</body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 agammann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
