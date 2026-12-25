@@ -151,6 +151,8 @@ footer a {font-size:14px}
         </details>
       </section>
       <section aria-label="Local composer">
+        <label for="reply-target">Reply to</label>
+        <select id="reply-target"><option value="picnic">Mira’s picnic post</option><option value="practice">Your practice post</option></select>
         <div class="row">
           <label for="draft">Your reply</label><span id="count"></span>
         </div>
@@ -167,10 +169,17 @@ footer a {font-size:14px}
         <p id="feedback" role="status"></p>
       </section>
     </div>
+    <section aria-label="Editable local post" class="reply">
+      <h2>Your practice post</h2>
+      <label for="post-title">Title</label><input id="post-title" maxlength="120" value="Who can bring snacks?">
+      <label for="post-body">Body</label><textarea id="post-body" rows="2" maxlength="4000">Let’s bring enough to share with the group.</textarea>
+      <div class="reply"><strong id="practice-title"></strong><p id="practice-body"></p></div>
+      <details id="practice-thread"><summary id="practice-count">0 replies</summary><div id="practice-replies" aria-live="polite"></div></details>
+    </section>
   </div>
 </main>
 <footer>
-  <p>The original sample is read-only. This demo adds local replies and undo. On a real board, anyone can read posts and replies on public relays, even without the link.</p>
+  <p>The original sample is read-only. This demo adds editable practice posts, local replies and undo. On a real board, anyone can read posts and replies on public relays, even without the link.</p>
   <a href="https://github.com/agammann/community-board/blob/2c9d347c6b87e1c431ad6a2962f7adf702286494/app/board-app.tsx#L501-L517">Picnic sample</a>
 </footer>
 <template id="item">
@@ -185,6 +194,9 @@ const draft = byId('draft');
 const replies = byId('replies');
 const thread = byId('thread');
 const historyItems = [];
+const target = byId("reply-target");
+const practiceReplies = byId("practice-replies");
+const postTitle = byId("post-title"), postBody = byId("post-body");
 let drafts = {};
 
 // From lib/reply-drafts.ts, with the types removed.
@@ -200,9 +212,14 @@ function clearSentReplyDraft(drafts, postId, sentBody) {
     : drafts;
 }
 function refresh(message = '') {
-  const raw = drafts.picnic || '';
+  const raw = drafts[target.value] || '';
   const size = historyItems.length;
-  byId('total').textContent = size ? (size + 1) + ' replies' : '1 reply';
+  const picnicCount = historyItems.filter(item => item.target === 'picnic').length + 1;
+  const practiceCount = historyItems.filter(item => item.target === 'practice').length;
+  byId('total').textContent = picnicCount + (picnicCount === 1 ? ' reply' : ' replies');
+  byId('practice-count').textContent = practiceCount + (practiceCount === 1 ? ' reply' : ' replies');
+  byId('practice-title').textContent = postTitle.value.trim() || 'Untitled practice post';
+  byId('practice-body').textContent = postBody.value.trim() || 'No body yet.';
   byId('count').textContent = raw.length + ' / 4000';
   byId('body').textContent = raw.trim() || 'Enter a reply to see it here.';
   byId('body').scrollTop = byId('body').scrollHeight;
@@ -211,36 +228,41 @@ function refresh(message = '') {
   byId('feedback').textContent = message;
 }
 draft.oninput = () => {
-  drafts = updateReplyDraft(drafts, 'picnic', draft.value);
+  drafts = updateReplyDraft(drafts, target.value, draft.value);
   refresh();
 };
 byId('add').onclick = () => {
-  const raw = drafts.picnic;
+  const replyTo = target.value;
+  const raw = drafts[replyTo];
   const item = byId('item').content.firstElementChild.cloneNode(true);
   item.querySelector('p').textContent = raw.trim();
-  historyItems.push(raw);
-  replies.append(item);
-  thread.open = true;
-  drafts = clearSentReplyDraft(drafts, 'picnic', raw);
-  draft.value = drafts.picnic || '';
+  historyItems.push({raw, target: replyTo});
+  (replyTo === 'picnic' ? replies : practiceReplies).append(item);
+  (replyTo === 'picnic' ? thread : byId('practice-thread')).open = true;
+  drafts = clearSentReplyDraft(drafts, replyTo, raw);
+  draft.value = drafts[replyTo] || '';
   refresh('Added to this local thread.');
   byId('undo').focus({preventScroll:true});
   item.scrollIntoView({block:'nearest'});
 };
 byId('undo').onclick = () => {
   const previous = historyItems.pop();
-  replies.lastElementChild.remove();
-  if (!draft.value) {
-    draft.value = previous;
-    drafts = updateReplyDraft(drafts, 'picnic', previous);
-  }
+  (previous.target === 'picnic' ? replies : practiceReplies).lastElementChild.remove();
+  if (!drafts[previous.target]) drafts = updateReplyDraft(drafts, previous.target, previous.raw);
+  if (previous.target === target.value) draft.value = drafts[target.value] || '';
   refresh('Last local reply removed.');
   draft.focus();
 };
+target.onchange = () => { draft.value = drafts[target.value] || ''; refresh(); };
+postTitle.oninput = postBody.oninput = () => refresh('Practice post updated locally.');
 function reset() {
   thread.open = false;
-  replies.replaceChildren();
+  byId('practice-thread').open = false;
+  replies.replaceChildren(); practiceReplies.replaceChildren();
   historyItems.length = 0;
+  drafts = {};
+  target.value = 'picnic';
+  postTitle.value = postTitle.defaultValue; postBody.value = postBody.defaultValue;
   draft.value = draft.defaultValue;
   draft.oninput();
 }
