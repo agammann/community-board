@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8
+
+- Edit a practice post locally and follow a separate reply thread.
+
 ## 1.0.7
 
 The editor is disabled while a post is being delivered, preventing new edits from being lost when delivery finishes.
